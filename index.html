@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-left">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Logo"
+                class="logo">
+            <ul class="nav-links">
+                <li class="active">Home</li>
+                <li>TV Shows</li>
+                <li>Movies</li>
+                <li>New & Popular</li>
+                <li>My List</li>
+            </ul>
+        </div>
+        <div class="nav-right">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Titles, people, genres" class="search-input">
+                <i class="fas fa-search search-icon"></i>
+                <div id="search-results" class="search-results-dropdown"></div>
+            </div>
+            <button id="signin-btn" class="btn btn-primary"
+                style="padding: 5px 15px; font-size: 14px; background-color: #e50914; margin-left:10px;">Sign
+                In</button>
+            <div class="profile-icon" id="profile-icon-container" style="display: none;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png" alt="Profile">
+                <div class="profile-dropdown">
+                    <span id="clear-history">Sign Out</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Offline Indicator -->
+    <div id="offline-indicator" class="offline-indicator hidden">You are currently offline. Showing cached content.
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <header class="hero" id="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 class="hero-title" id="hero-title">Loading...</h1>
+                <p class="hero-desc" id="hero-desc">Please wait while we fetch the latest movies for you.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary"><i class="fas fa-play"></i> Play</button>
+                    <button class="btn btn-secondary"><i class="fas fa-info-circle"></i> More Info</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Movie Rows -->
+        <section class="rows-container" id="rows-container">
+            <!-- Rows will be injected here via JS -->
+            <div class="loading-spinner"></div>
+        </section>
+
+        <!-- Infinite Scroll / All Movies Section -->
+        <section class="all-movies-section">
+            <h3 class="row-title" style="padding-left: 4%;">All Movies & TV Shows</h3>
+            <div id="all-movies-grid" class="movies-grid"></div>
+            <div id="loader" class="loader"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <i class="fab fa-facebook-f"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-youtube"></i>
+            </div>
+            <div class="footer-links">
+                <span>Audio Description</span>
+                <span>Help Center</span>
+                <span>Gift Cards</span>
+                <span>Media Center</span>
+                <span>Investor Relations</span>
+                <span>Jobs</span>
+                <span>Terms of Use</span>
+                <span>Privacy</span>
+                <span>Legal Notices</span>
+                <span>Cookie Preferences</span>
+                <span>Corporate Information</span>
+                <span>Contact Us</span>
+            </div>
+            <div class="service-code">
+                <button>Service Code</button>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Netflix Clone
+            </div>
+        </div>
+    </footer>
+
+    <!-- Movie Detail Modal -->
+    <div class="modal-backdrop" id="modal-backdrop">
+        <div class="modal">
+            <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+            <div class="modal-hero" id="modal-image">
+                <div class="modal-overlay"></div>
+                <div class="modal-hero-content">
+                    <h2 id="modal-title">Title</h2>
+                    <div class="modal-buttons">
+                        <button class="btn btn-primary"><i class="fas fa-play"></i> Play</button>
+                        <button class="btn btn-circle"><i class="fas fa-plus"></i></button>
+                        <button class="btn btn-circle"><i class="fas fa-thumbs-up"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-info">
+                <div class="modal-left">
+                    <div class="modal-meta">
+                        <span class="match-score">98% Match</span>
+                        <span id="modal-year">2023</span>
+                        <span class="age-rating">12+</span>
+                        <span id="modal-runtime">2h 10m</span>
+                        <span class="quality-badge">HD</span>
+                    </div>
+                    <p class="modal-desc" id="modal-desc">Description goes here...</p>
+                </div>
+                <div class="modal-right">
+                    <div class="modal-item"><span class="label">Director:</span> <span
+                            id="modal-director">Loading...</span></div>
+                    <div class="modal-item"><span class="label">Writers:</span> <span
+                            id="modal-writers">Loading...</span></div>
+                    <div class="modal-item"><span class="label">Cast:</span> <span id="modal-cast">Loading...</span>
+                    </div>
+                    <div class="modal-item"><span class="label">Genres:</span> <span id="modal-genres">...</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal-backdrop" id="auth-modal-backdrop">
+        <div class="modal auth-modal" style="width: 400px; padding: 40px; background: rgba(0,0,0,0.85);">
+            <button class="modal-close" id="auth-modal-close"><i class="fas fa-times"></i></button>
+            <h2 id="auth-title" style="margin-bottom: 20px; font-size: 32px; font-weight: 700;">Sign In</h2>
+            <form id="auth-form" style="display: flex; flex-direction: column; gap: 15px;">
+                <input type="email" id="auth-email" placeholder="Email or phone number" required
+                    style="padding: 16px; border-radius: 4px; border: none; background: #333; color: white;">
+                <input type="password" id="auth-password" placeholder="Password" required
+                    style="padding: 16px; border-radius: 4px; border: none; background: #333; color: white;">
+                <button type="submit" class="btn btn-primary"
+                    style="width: 100%; border-radius: 4px; margin-top: 20px; background: #e50914; border: none; color: white;">Sign
+                    In</button>
+                <div style="display: flex; justify-content: space-between; font-size: 13px; color: #b3b3b3;">
+                    <span><input type="checkbox" checked> Remember me</span>
+                    <span style="cursor: pointer;">Need help?</span>
+                </div>
+            </form>
+            <div style="margin-top: 30px; color: #737373; font-size: 16px;">
+                <span id="auth-toggle-text">New to Netflix? </span>
+                <span id="auth-toggle-link" style="color: white; cursor: pointer; text-decoration: none;">Sign up
+                    now.</span>
+            </div>
+            <div id="auth-error" style="color: #e87c03; font-size: 14px; margin-top: 15px; display: none;"></div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
